@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Invention Roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root{
+    --ink:#0f172a;
+    --muted:#64748b;
+    --chip:#eef2ff;
+    --brace:#1d4ed8;
+    /* Footer height: adjust to taste */
+    --footer-h: clamp(140px, 120vh, 260px);
+  }
+
+  body{
+    margin:0;
+    /* Reserve space so the fixed footer never covers content */
+    padding:48px 32px calc(var(--footer-h) + 24px);
+    font-family: "Times New Roman", serif;
+    color:var(--ink); background:#fff;
+    overflow-x:auto; /* keep horizontal scrolling for roadmap */
+  }
+
+  h1{ text-align:center; margin:0 0 36px; font-weight:700; }
+
+  /* Roadmap row */
+  .row{
+    display:flex; justify-content:flex-start; gap:40px;
+    flex-wrap:nowrap; padding:0 40px; /* keep leftmost content visible */
+  }
+
+  /* Group wrapper controls brace width */
+  .group{
+    position:relative; padding-top:46px;
+    display:inline-flex; flex-direction:column; align-items:center;
+  }
+
+  /* Stages inside each group */
+  .stages{ display:flex; gap:16px; align-items:flex-start; }
+  .stage{ text-align:center; }
+
+  .chip{
+    display:inline-block; min-width:160px;
+    padding:10px 14px; border-radius:10px;
+    background:var(--chip); border:1px solid #c7d2fe;
+    font-weight:600;
+    box-shadow: 0 1px 0 rgba(0,0,0,.05);
+  }
+
+  .arrow{
+    align-self:center; font-size:18px; color:var(--muted);
+    user-select:none;
+  }
+
+  /* Downward curly brace drawn with SVG */
+  .brace{
+    position:absolute; top:2px; left:0; right:0; height:28px; pointer-events:none;
+    z-index:1;
+  }
+  .brace svg{ width:100%; height:100%; display:block; }
+  .brace path{ fill:none; stroke:var(--brace); stroke-width:2.4; }
+
+  /* Labels */
+  .label-top{
+    position:absolute; top:-26px; left:0; right:0;
+    text-align:center; font-style:italic; color:var(--muted); font-size:15px;
+  }
+  .label-bottom{
+    margin-top:8px; text-align:center; font-style:italic; color:var(--muted); font-size:15px;
+  }
+
+  .stages, .chip{ position:relative; z-index:2; }
+
+  /* ---- FIXED POWERED-BY FOOTER ---- */
+  .powered-by{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    height:var(--footer-h);
+    background:#fff;
+    border-top:1px solid #ddd;
+    box-shadow: 0 -8px 24px rgba(0,0,0,.06);
+    text-align:center;
+    padding:12px 24px;
+    z-index:1000;
+
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    box-sizing:border-box;
+    overflow:hidden; /* prevent image overflow */
+  }
+  .powered-by h2{
+    margin:0 0 8px 0; font-weight:700; letter-spacing:.2px;
+  }
+  .powered-by a{ display:inline-block; text-decoration:none; }
+  .powered-by img{
+    display:block; margin:0 auto;
+    width:min(60vw, 500px);
+    height:auto;
+    max-height: calc(var(--footer-h) - 48px);  /* fits under the title */
+    object-fit:contain;
+  }
+
+  /* Optional: small screens can tighten chips */
+  @media (max-width: 600px){
+    .chip{ min-width:130px; padding:8px 10px; }
+  }
+</style>
+</head>
+<body>
+  <h1>Invention Roadmap</h1>
+
+  <div class="row">
+    <!-- UNIVERSE (CMBR only) -->
+    <div class="group">
+      <div class="brace" aria-hidden="true">
+        <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+          <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+        </svg>
+      </div>
+      <div class="stages">
+        <div class="stage">
+          <div class="chip">CMBR</div>
+          <div class="label-bottom">Universe</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow">→</div>
+
+    <!-- GENESIS -->
+    <div class="group">
+      <div class="label-top">Genesis</div>
+      <div class="brace" aria-hidden="true">
+        <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+          <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+        </svg>
+      </div>
+      <div class="stages">
+        <div class="stage"><div class="chip">Entropy</div></div>
+        <div class="arrow">→</div>
+        <div class="stage"><div class="chip">Background Processing</div></div>
+      </div>
+    </div>
+
+    <div class="arrow">→</div>
+
+    <!-- REALIZATION (Engineering, Manifestation) -->
+    <div class="group">
+      <div class="label-top">Realization (Engineering, Manifestation)</div>
+      <div class="brace" aria-hidden="true">
+        <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+          <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+        </svg>
+      </div>
+      <div class="stages">
+        <div class="stage"><div class="chip">Realization</div></div>
+        <div class="arrow">→</div>
+        <div class="stage"><div class="chip">Emergent Design</div></div>
+        <div class="arrow">→</div>
+        <div class="stage"><div class="chip">Isotropic Mobilization</div></div>
+        <div class="arrow">→</div>
+        <div class="stage"><div class="chip">Physical Manifestation</div></div>
+      </div>
+    </div>
+
+    <div class="arrow">→</div>
+
+    <!-- EXISTENCE -->
+    <div class="group">
+      <div class="label-top">Existence</div>
+      <div class="brace" aria-hidden="true">
+        <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+          <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+        </svg>
+      </div>
+      <div class="stages">
+        <div class="stage"><div class="chip">Conscious Recursive Development</div></div>
+        <div class="arrow">→</div>
+        <div class="stage"><div class="chip">Fine Tuning</div></div>
+        <div class="arrow">→</div>
+        <div class="stage"><div class="chip">Complete Existence</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED Powered By section -->
+  <section class="powered-by">
+    <h2>Powered By:</h2>
+    <a href="https://simulon-obt.onrender.com" target="_blank" rel="noopener">
+      <img src="static/images/powered-by.jpg" alt="Powered By Logo" />
+    </a>
+  </section>
+</body>
+</html>
