@@ -10,25 +10,44 @@
     --muted:#64748b;
     --chip:#eef2ff;
     --brace:#1d4ed8;
-    /* Footer height: adjust to taste */
-    --footer-h: clamp(140px, 120vh, 260px);
+
+    /* Footer height scales with viewport; smaller minimum on mobile */
+    --footer-h: clamp(120px, 120vh, 240px);
+
+    /* Base sizing that we’ll shrink in media queries */
+    --chip-minw: 160px;
+    --chip-pad-y: 10px;
+    --chip-pad-x: 14px;
+    --gap-outer: 40px;
+    --gap-inner: 16px;
+    --brace-h: 28px;
+    --label-top-offset: -26px;
+    --h1-mb: 36px;
   }
 
+  /* Reserve space so the fixed footer never covers content */
   body{
     margin:0;
-    /* Reserve space so the fixed footer never covers content */
-    padding:48px 32px calc(var(--footer-h) + 24px);
+    padding:48px 16px calc(var(--footer-h) + 20px);
     font-family: "Times New Roman", serif;
     color:var(--ink); background:#fff;
-    overflow-x:auto; /* keep horizontal scrolling for roadmap */
+    overflow-x:auto;                 /* horizontal scroll for the roadmap */
+    -webkit-overflow-scrolling:touch;/* smooth momentum scrolling on iOS */
   }
 
-  h1{ text-align:center; margin:0 0 36px; font-weight:700; }
+  h1{
+    text-align:center; margin:0 0 var(--h1-mb);
+    font-weight:700; font-size:clamp(18px, 4vw, 28px);
+    padding:0 8px;
+  }
 
   /* Roadmap row */
   .row{
-    display:flex; justify-content:flex-start; gap:40px;
-    flex-wrap:nowrap; padding:0 40px; /* keep leftmost content visible */
+    display:flex; justify-content:flex-start;
+    gap:var(--gap-outer);
+    flex-wrap:nowrap; padding:0 20px; /* keep leftmost content visible */
+    box-sizing:border-box;
+    min-height: 180px; /* prevents brace overlap on tiny screens */
   }
 
   /* Group wrapper controls brace width */
@@ -38,51 +57,57 @@
   }
 
   /* Stages inside each group */
-  .stages{ display:flex; gap:16px; align-items:flex-start; }
+  .stages{ display:flex; gap:var(--gap-inner); align-items:flex-start; }
   .stage{ text-align:center; }
 
   .chip{
-    display:inline-block; min-width:160px;
-    padding:10px 14px; border-radius:10px;
+    display:inline-block; min-width:var(--chip-minw);
+    padding:var(--chip-pad-y) var(--chip-pad-x);
+    border-radius:10px;
     background:var(--chip); border:1px solid #c7d2fe;
-    font-weight:600;
+    font-weight:600; font-size:clamp(12px, 3.5vw, 16px);
+    line-height:1.25;
     box-shadow: 0 1px 0 rgba(0,0,0,.05);
+    word-wrap:break-word; white-space:normal;
   }
 
   .arrow{
-    align-self:center; font-size:18px; color:var(--muted);
-    user-select:none;
+    align-self:center; font-size:clamp(14px, 4vw, 18px);
+    color:var(--muted); user-select:none;
+    flex:0 0 auto;
   }
 
   /* Downward curly brace drawn with SVG */
   .brace{
-    position:absolute; top:2px; left:0; right:0; height:28px; pointer-events:none;
-    z-index:1;
+    position:absolute; top:2px; left:0; right:0;
+    height:var(--brace-h); pointer-events:none; z-index:1;
   }
   .brace svg{ width:100%; height:100%; display:block; }
   .brace path{ fill:none; stroke:var(--brace); stroke-width:2.4; }
 
   /* Labels */
   .label-top{
-    position:absolute; top:-26px; left:0; right:0;
-    text-align:center; font-style:italic; color:var(--muted); font-size:15px;
+    position:absolute; top:var(--label-top-offset); left:0; right:0;
+    text-align:center; font-style:italic; color:var(--muted);
+    font-size:clamp(11px, 3.2vw, 15px);
+    padding:0 6px; box-sizing:border-box;
   }
   .label-bottom{
-    margin-top:8px; text-align:center; font-style:italic; color:var(--muted); font-size:15px;
+    margin-top:8px; text-align:center; font-style:italic; color:var(--muted);
+    font-size:clamp(11px, 3.2vw, 15px);
   }
 
   .stages, .chip{ position:relative; z-index:2; }
 
   /* ---- FIXED POWERED-BY FOOTER ---- */
   .powered-by{
-    position:fixed;
-    left:0; right:0; bottom:0;
+    position:fixed; left:0; right:0; bottom:0;
     height:var(--footer-h);
     background:#fff;
     border-top:1px solid #ddd;
     box-shadow: 0 -8px 24px rgba(0,0,0,.06);
     text-align:center;
-    padding:12px 24px;
+    padding:10px 12px;
     z-index:1000;
 
     display:flex; flex-direction:column; justify-content:center; align-items:center;
@@ -90,27 +115,76 @@
     overflow:hidden; /* prevent image overflow */
   }
   .powered-by h2{
-    margin:0 0 8px 0; font-weight:700; letter-spacing:.2px;
+    margin:0 0 6px 0; font-weight:700; letter-spacing:.2px;
+    font-size:clamp(13px, 3.6vw, 18px);
   }
   .powered-by a{ display:inline-block; text-decoration:none; }
   .powered-by img{
     display:block; margin:0 auto;
-    width:min(60vw, 500px);
+    width:min(70vw, 520px);
     height:auto;
-    max-height: calc(var(--footer-h) - 48px);  /* fits under the title */
+    max-height: calc(var(--footer-h) - 40px); /* fits under the title */
     object-fit:contain;
   }
 
-  /* Optional: small screens can tighten chips */
-  @media (max-width: 600px){
-    .chip{ min-width:130px; padding:8px 10px; }
+  /* ===== Mobile optimizations ===== */
+  @media (max-width: 900px){
+    :root{
+      --gap-outer: 28px;
+      --gap-inner: 12px;
+      --chip-minw: 150px;
+      --brace-h: 24px;
+      --label-top-offset: -22px;
+    }
+  }
+
+  @media (max-width: 700px){
+    :root{
+      --gap-outer: 24px;
+      --gap-inner: 10px;
+      --chip-minw: 140px;
+      --brace-h: 22px;
+      --label-top-offset: -20px;
+      --h1-mb: 28px;
+      --footer-h: clamp(110px, 20vh, 220px);
+    }
+    .row{ padding:0 16px; }
+  }
+
+  @media (max-width: 520px){
+    :root{
+      --gap-outer: 18px;
+      --gap-inner: 8px;
+      --chip-minw: 132px;
+      --brace-h: 20px;
+      --label-top-offset: -18px;
+      --footer-h: clamp(100px, 18vh, 200px);
+    }
+    .chip{ border-radius:8px; }
+  }
+
+  @media (max-width: 400px){
+    :root{
+      --gap-outer: 14px;
+      --gap-inner: 8px;
+      --chip-minw: 120px;
+      --brace-h: 18px;
+      --label-top-offset: -16px;
+      --footer-h: clamp(92px, 18vh, 190px);
+    }
+    .arrow{ display:none; } /* save horizontal space on very small screens */
+  }
+
+  /* Accessibility: if user prefers reduced motion, keep it static (no special animations to disable here) */
+  @media (prefers-reduced-motion: reduce){
+    * { scroll-behavior: auto !important; }
   }
 </style>
 </head>
 <body>
   <h1>Invention Roadmap</h1>
 
-  <div class="row">
+  <div class="row" role="group" aria-label="Invention Roadmap (horizontal)">
     <!-- UNIVERSE (CMBR only) -->
     <div class="group">
       <div class="brace" aria-hidden="true">
@@ -126,7 +200,7 @@
       </div>
     </div>
 
-    <div class="arrow">→</div>
+    <div class="arrow" aria-hidden="true">→</div>
 
     <!-- GENESIS -->
     <div class="group">
@@ -138,12 +212,12 @@
       </div>
       <div class="stages">
         <div class="stage"><div class="chip">Entropy</div></div>
-        <div class="arrow">→</div>
+        <div class="arrow" aria-hidden="true">→</div>
         <div class="stage"><div class="chip">Background Processing</div></div>
       </div>
     </div>
 
-    <div class="arrow">→</div>
+    <div class="arrow" aria-hidden="true">→</div>
 
     <!-- REALIZATION (Engineering, Manifestation) -->
     <div class="group">
@@ -155,16 +229,16 @@
       </div>
       <div class="stages">
         <div class="stage"><div class="chip">Realization</div></div>
-        <div class="arrow">→</div>
+        <div class="arrow" aria-hidden="true">→</div>
         <div class="stage"><div class="chip">Emergent Design</div></div>
-        <div class="arrow">→</div>
+        <div class="arrow" aria-hidden="true">→</div>
         <div class="stage"><div class="chip">Isotropic Mobilization</div></div>
-        <div class="arrow">→</div>
+        <div class="arrow" aria-hidden="true">→</div>
         <div class="stage"><div class="chip">Physical Manifestation</div></div>
       </div>
     </div>
 
-    <div class="arrow">→</div>
+    <div class="arrow" aria-hidden="true">→</div>
 
     <!-- EXISTENCE -->
     <div class="group">
@@ -176,16 +250,16 @@
       </div>
       <div class="stages">
         <div class="stage"><div class="chip">Conscious Recursive Development</div></div>
-        <div class="arrow">→</div>
+        <div class="arrow" aria-hidden="true">→</div>
         <div class="stage"><div class="chip">Fine Tuning</div></div>
-        <div class="arrow">→</div>
+        <div class="arrow" aria-hidden="true">→</div>
         <div class="stage"><div class="chip">Complete Existence</div></div>
       </div>
     </div>
   </div>
 
   <!-- FIXED Powered By section -->
-  <section class="powered-by">
+  <section class="powered-by" aria-label="Powered By">
     <h2>Powered By:</h2>
     <a href="https://simulon-obt.onrender.com" target="_blank" rel="noopener">
       <img src="static/images/powered-by.jpg" alt="Powered By Logo" />
