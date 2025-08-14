@@ -5,74 +5,69 @@
 <title>Invention Roadmap</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
-  /* ===== Base + Variables ===== */
   :root{
     --ink:#0f172a;
     --muted:#64748b;
     --chip:#eef2ff;
     --brace:#1d4ed8;
-
-    /* Footer height */
     --footer-h: clamp(100px, 120vh, 200px);
-
-    /* Sizing */
     --chip-minw: 160px;
     --chip-pad-y: 10px;
     --chip-pad-x: 14px;
     --gap-outer: 40px;
     --gap-inner: 16px;
     --brace-h: 28px;
-    --label-top-offset: -26px;
   }
 
-  /* Prevent vertical scrolling; we manage layout to always show footer */
-  html, body { height:100%; }
+  html, body { height:100%; margin:0; }
   body{
-    margin:0;
     font-family: "Times New Roman", serif;
     color:var(--ink); background:#fff;
-    overflow:hidden; /* <-- no vertical scroll on body */
+    overflow:hidden;
   }
 
-  /* Viewport area above the fixed footer */
   .viewport{
-    /* Prefer dynamic viewport height on mobile; fallback to dvh/svh/vh chain */
     height: calc(100dvh - var(--footer-h));
     height: calc(100svh - var(--footer-h));
     height: calc(100vh  - var(--footer-h));
     min-height: calc(100vh - var(--footer-h));
     display:flex; flex-direction:column;
+    padding:16px 12px 0;
     box-sizing:border-box;
-    padding: 16px 12px 0;
   }
 
   h1{
-    text-align:center; margin:0 0 16px;
+    text-align:center; margin:0 0 12px;
     font-weight:700; font-size:clamp(18px, 4vw, 28px);
   }
 
-  /* Horizontal scroller that holds the roadmap row */
   .scrollwrap{
-    /* take remaining viewport height; no vertical scrolling inside */
     flex:1 1 auto;
     overflow-x:auto; overflow-y:hidden;
-    -webkit-overflow-scrolling:touch; /* iOS momentum */
-    padding: 8px 8px 12px;
+    -webkit-overflow-scrolling:touch;
+    padding:8px;
     box-sizing:border-box;
     border-top:1px solid #eee;
   }
 
-  /* Roadmap row */
   .row{
     display:flex; justify-content:flex-start; gap:var(--gap-outer);
-    flex-wrap:nowrap; padding:0 20px; /* keep leftmost visible */
+    flex-wrap:nowrap; padding:0 20px;
     box-sizing:border-box;
     align-items:flex-start;
   }
 
   .group{
-    position:relative; padding-top:46px;
+    position:relative;
     display:inline-flex; flex-direction:column; align-items:center;
+  }
+
+  /* NEW: group label sits naturally above brace */
+  .group-label{
+    margin-bottom:4px;
+    font-style:italic; color:var(--muted);
+    font-size:clamp(11px, 3.2vw, 15px);
+    text-align:center;
   }
 
   .stages{ display:flex; gap:var(--gap-inner); align-items:flex-start; }
@@ -85,7 +80,7 @@
     background:var(--chip); border:1px solid #c7d2fe;
     font-weight:600; font-size:clamp(12px, 3.5vw, 16px);
     line-height:1.25;
-    box-shadow: 0 1px 0 rgba(0,0,0,.05);
+    box-shadow:0 1px 0 rgba(0,0,0,.05);
     word-wrap:break-word; white-space:normal;
   }
 
@@ -94,48 +89,34 @@
     color:var(--muted); user-select:none; flex:0 0 auto;
   }
 
-  /* Downward curly brace drawn with SVG */
   .brace{
-    position:absolute; top:2px; left:0; right:0;
-    height:var(--brace-h); pointer-events:none; z-index:1;
+    width:100%; height:var(--brace-h); margin-bottom:8px;
   }
   .brace svg{ width:100%; height:100%; display:block; }
   .brace path{ fill:none; stroke:var(--brace); stroke-width:2.4; }
 
-  /* Labels */
-  .label-top{
-    position:absolute; top:var(--label-top-offset); left:0; right:0;
-    text-align:center; font-style:italic; color:var(--muted);
-    font-size:clamp(11px, 3.2vw, 15px);
-  }
   .label-bottom{
     margin-top:8px; text-align:center; font-style:italic; color:var(--muted);
     font-size:clamp(11px, 3.2vw, 15px);
   }
 
-  .stages, .chip{ position:relative; z-index:2; }
-
-  /* ---- FIXED POWERED-BY FOOTER (always visible) ---- */
   .powered-by{
-    position:fixed;
-    left:0; right:0; bottom:0;
+    position:fixed; left:0; right:0; bottom:0;
     height:var(--footer-h);
     background:#fff;
     border-top:1px solid #ddd;
-    box-shadow: 0 -6px 20px rgba(0,0,0,.08);
+    box-shadow:0 -6px 20px rgba(0,0,0,.08);
     text-align:center;
     padding:10px 12px;
     z-index:1000;
-
     display:flex; flex-direction:column; justify-content:center; align-items:center;
     box-sizing:border-box;
-    overflow:hidden; /* ensure image never spills */
+    overflow:hidden;
   }
   .powered-by h2{
     margin:0 0 6px 0; font-weight:700; letter-spacing:.2px;
     font-size:clamp(13px, 3.6vw, 18px);
   }
-  .powered-by a{ display:inline-block; text-decoration:none; }
   .powered-by img{
     display:block; margin:0 auto;
     width:min(70vw, 520px);
@@ -144,31 +125,23 @@
     object-fit:contain;
   }
 
-  /* ===== Mobile refinements ===== */
   @media (max-width: 500px){
-    :root{
-      --chip-minw: 130px;
-      --gap-outer: 24px;
-      --gap-inner: 10px;
-      --brace-h: 22px;
-      --label-top-offset: -20px;
-    }
+    :root{ --chip-minw:130px; --gap-outer:24px; --gap-inner:10px; --brace-h:22px; }
     .arrow{ display:none; }
   }
 </style>
 </head>
 <body>
-  <!-- Viewport content (no vertical scrolling) -->
   <main class="viewport">
     <h1>Invention Roadmap</h1>
 
-    <div class="scrollwrap" role="region" aria-label="Horizontal invention stages">
+    <div class="scrollwrap">
       <div class="row">
         <!-- Universe -->
         <div class="group">
-          <div class="brace" aria-hidden="true">
+          <div class="brace">
             <svg viewBox="0 0 100 28" preserveAspectRatio="none">
-              <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+              <path d="M0,22 C8,22 10,6 18,6 L82,6 C90,6 92,22 100,22" />
             </svg>
           </div>
           <div class="stages">
@@ -179,59 +152,59 @@
           </div>
         </div>
 
-        <div class="arrow" aria-hidden="true">→</div>
+        <div class="arrow">→</div>
 
         <!-- Genesis -->
         <div class="group">
-          <div class="label-top">Genesis</div>
-          <div class="brace" aria-hidden="true">
+          <div class="group-label">Genesis</div>
+          <div class="brace">
             <svg viewBox="0 0 100 28" preserveAspectRatio="none">
-              <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+              <path d="M0,22 C8,22 10,6 18,6 L82,6 C90,6 92,22 100,22" />
             </svg>
           </div>
           <div class="stages">
             <div class="stage"><div class="chip">Entropy</div></div>
-            <div class="arrow" aria-hidden="true">→</div>
+            <div class="arrow">→</div>
             <div class="stage"><div class="chip">Background Processing</div></div>
           </div>
         </div>
 
-        <div class="arrow" aria-hidden="true">→</div>
+        <div class="arrow">→</div>
 
         <!-- Realization -->
         <div class="group">
-          <div class="label-top">Realization (Engineering, Manifestation)</div>
-          <div class="brace" aria-hidden="true">
+          <div class="group-label">Realization (Engineering, Manifestation)</div>
+          <div class="brace">
             <svg viewBox="0 0 100 28" preserveAspectRatio="none">
-              <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+              <path d="M0,22 C8,22 10,6 18,6 L82,6 C90,6 92,22 100,22" />
             </svg>
           </div>
           <div class="stages">
             <div class="stage"><div class="chip">Realization</div></div>
-            <div class="arrow" aria-hidden="true">→</div>
+            <div class="arrow">→</div>
             <div class="stage"><div class="chip">Emergent Design</div></div>
-            <div class="arrow" aria-hidden="true">→</div>
+            <div class="arrow">→</div>
             <div class="stage"><div class="chip">Isotropic Mobilization</div></div>
-            <div class="arrow" aria-hidden="true">→</div>
+            <div class="arrow">→</div>
             <div class="stage"><div class="chip">Physical Manifestation</div></div>
           </div>
         </div>
 
-        <div class="arrow" aria-hidden="true">→</div>
+        <div class="arrow">→</div>
 
         <!-- Existence -->
         <div class="group">
-          <div class="label-top">Existence</div>
-          <div class="brace" aria-hidden="true">
+          <div class="group-label">Existence</div>
+          <div class="brace">
             <svg viewBox="0 0 100 28" preserveAspectRatio="none">
-              <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+              <path d="M0,22 C8,22 10,6 18,6 L82,6 C90,6 92,22 100,22" />
             </svg>
           </div>
           <div class="stages">
             <div class="stage"><div class="chip">Conscious Recursive Development</div></div>
-            <div class="arrow" aria-hidden="true">→</div>
+            <div class="arrow">→</div>
             <div class="stage"><div class="chip">Fine Tuning</div></div>
-            <div class="arrow" aria-hidden="true">→</div>
+            <div class="arrow">→</div>
             <div class="stage"><div class="chip">Complete Existence</div></div>
           </div>
         </div>
@@ -239,8 +212,7 @@
     </div>
   </main>
 
-  <!-- Always-visible footer -->
-  <section class="powered-by" aria-label="Powered By">
+  <section class="powered-by">
     <h2>Powered By:</h2>
     <a href="https://simulon-obt.onrender.com" target="_blank" rel="noopener">
       <img src="static/images/powered-by.jpg" alt="Powered By Logo" />
