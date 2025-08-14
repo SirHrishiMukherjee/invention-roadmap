@@ -5,6 +5,7 @@
 <title>Invention Roadmap</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
+  /* ===== Base + Variables ===== */
   :root{
     --ink:#0f172a;
     --muted:#64748b;
@@ -14,6 +15,7 @@
     /* Footer height */
     --footer-h: clamp(100px, 120vh, 200px);
 
+    /* Sizing */
     --chip-minw: 160px;
     --chip-pad-y: 10px;
     --chip-pad-x: 14px;
@@ -23,26 +25,49 @@
     --label-top-offset: -26px;
   }
 
+  /* Prevent vertical scrolling; we manage layout to always show footer */
+  html, body { height:100%; }
   body{
     margin:0;
-    padding:48px 16px 0; /* no giant bottom padding */
     font-family: "Times New Roman", serif;
     color:var(--ink); background:#fff;
-    overflow-x:auto; 
-    -webkit-overflow-scrolling:touch;
+    overflow:hidden; /* <-- no vertical scroll on body */
+  }
+
+  /* Viewport area above the fixed footer */
+  .viewport{
+    /* Prefer dynamic viewport height on mobile; fallback to dvh/svh/vh chain */
+    height: calc(100dvh - var(--footer-h));
+    height: calc(100svh - var(--footer-h));
+    height: calc(100vh  - var(--footer-h));
+    min-height: calc(100vh - var(--footer-h));
+    display:flex; flex-direction:column;
+    box-sizing:border-box;
+    padding: 16px 12px 0;
   }
 
   h1{
-    text-align:center; margin:0 0 24px;
+    text-align:center; margin:0 0 16px;
     font-weight:700; font-size:clamp(18px, 4vw, 28px);
+  }
+
+  /* Horizontal scroller that holds the roadmap row */
+  .scrollwrap{
+    /* take remaining viewport height; no vertical scrolling inside */
+    flex:1 1 auto;
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; /* iOS momentum */
+    padding: 8px 8px 12px;
+    box-sizing:border-box;
+    border-top:1px solid #eee;
   }
 
   /* Roadmap row */
   .row{
     display:flex; justify-content:flex-start; gap:var(--gap-outer);
-    flex-wrap:nowrap; padding:0 20px; 
+    flex-wrap:nowrap; padding:0 20px; /* keep leftmost visible */
     box-sizing:border-box;
-    margin-bottom:calc(var(--footer-h) + 20px); /* reserve space so footer never hides roadmap */
+    align-items:flex-start;
   }
 
   .group{
@@ -66,9 +91,10 @@
 
   .arrow{
     align-self:center; font-size:clamp(14px, 4vw, 18px);
-    color:var(--muted); user-select:none;
+    color:var(--muted); user-select:none; flex:0 0 auto;
   }
 
+  /* Downward curly brace drawn with SVG */
   .brace{
     position:absolute; top:2px; left:0; right:0;
     height:var(--brace-h); pointer-events:none; z-index:1;
@@ -76,6 +102,7 @@
   .brace svg{ width:100%; height:100%; display:block; }
   .brace path{ fill:none; stroke:var(--brace); stroke-width:2.4; }
 
+  /* Labels */
   .label-top{
     position:absolute; top:var(--label-top-offset); left:0; right:0;
     text-align:center; font-style:italic; color:var(--muted);
@@ -86,7 +113,9 @@
     font-size:clamp(11px, 3.2vw, 15px);
   }
 
-  /* ---- FIXED POWERED-BY FOOTER ---- */
+  .stages, .chip{ position:relative; z-index:2; }
+
+  /* ---- FIXED POWERED-BY FOOTER (always visible) ---- */
   .powered-by{
     position:fixed;
     left:0; right:0; bottom:0;
@@ -100,7 +129,7 @@
 
     display:flex; flex-direction:column; justify-content:center; align-items:center;
     box-sizing:border-box;
-    overflow:hidden;
+    overflow:hidden; /* ensure image never spills */
   }
   .powered-by h2{
     margin:0 0 6px 0; font-weight:700; letter-spacing:.2px;
@@ -115,6 +144,7 @@
     object-fit:contain;
   }
 
+  /* ===== Mobile refinements ===== */
   @media (max-width: 500px){
     :root{
       --chip-minw: 130px;
@@ -128,65 +158,89 @@
 </style>
 </head>
 <body>
-  <h1>Invention Roadmap</h1>
+  <!-- Viewport content (no vertical scrolling) -->
+  <main class="viewport">
+    <h1>Invention Roadmap</h1>
 
-  <div class="row">
-    <!-- Universe -->
-    <div class="group">
-      <div class="brace"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0,22 C8,22 10,6 18,6 L82,6 C90,6 92,22 100,22" /></svg></div>
-      <div class="stages">
-        <div class="stage"><div class="chip">CMBR</div><div class="label-bottom">Universe</div></div>
+    <div class="scrollwrap" role="region" aria-label="Horizontal invention stages">
+      <div class="row">
+        <!-- Universe -->
+        <div class="group">
+          <div class="brace" aria-hidden="true">
+            <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+              <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+            </svg>
+          </div>
+          <div class="stages">
+            <div class="stage">
+              <div class="chip">CMBR</div>
+              <div class="label-bottom">Universe</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="arrow" aria-hidden="true">→</div>
+
+        <!-- Genesis -->
+        <div class="group">
+          <div class="label-top">Genesis</div>
+          <div class="brace" aria-hidden="true">
+            <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+              <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+            </svg>
+          </div>
+          <div class="stages">
+            <div class="stage"><div class="chip">Entropy</div></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="stage"><div class="chip">Background Processing</div></div>
+          </div>
+        </div>
+
+        <div class="arrow" aria-hidden="true">→</div>
+
+        <!-- Realization -->
+        <div class="group">
+          <div class="label-top">Realization (Engineering, Manifestation)</div>
+          <div class="brace" aria-hidden="true">
+            <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+              <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+            </svg>
+          </div>
+          <div class="stages">
+            <div class="stage"><div class="chip">Realization</div></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="stage"><div class="chip">Emergent Design</div></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="stage"><div class="chip">Isotropic Mobilization</div></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="stage"><div class="chip">Physical Manifestation</div></div>
+          </div>
+        </div>
+
+        <div class="arrow" aria-hidden="true">→</div>
+
+        <!-- Existence -->
+        <div class="group">
+          <div class="label-top">Existence</div>
+          <div class="brace" aria-hidden="true">
+            <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+              <path d="M0,22 C 8,22 10,6 18,6 L 82,6 C 90,6 92,22 100,22" />
+            </svg>
+          </div>
+          <div class="stages">
+            <div class="stage"><div class="chip">Conscious Recursive Development</div></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="stage"><div class="chip">Fine Tuning</div></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="stage"><div class="chip">Complete Existence</div></div>
+          </div>
+        </div>
       </div>
     </div>
+  </main>
 
-    <div class="arrow">→</div>
-
-    <!-- Genesis -->
-    <div class="group">
-      <div class="label-top">Genesis</div>
-      <div class="brace"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0,22 C8,22 10,6 18,6 L82,6 C90,6 92,22 100,22" /></svg></div>
-      <div class="stages">
-        <div class="stage"><div class="chip">Entropy</div></div>
-        <div class="arrow">→</div>
-        <div class="stage"><div class="chip">Background Processing</div></div>
-      </div>
-    </div>
-
-    <div class="arrow">→</div>
-
-    <!-- Realization -->
-    <div class="group">
-      <div class="label-top">Realization (Engineering, Manifestation)</div>
-      <div class="brace"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0,22 C8,22 10,6 18,6 L82,6 C90,6 92,22 100,22" /></svg></div>
-      <div class="stages">
-        <div class="stage"><div class="chip">Realization</div></div>
-        <div class="arrow">→</div>
-        <div class="stage"><div class="chip">Emergent Design</div></div>
-        <div class="arrow">→</div>
-        <div class="stage"><div class="chip">Isotropic Mobilization</div></div>
-        <div class="arrow">→</div>
-        <div class="stage"><div class="chip">Physical Manifestation</div></div>
-      </div>
-    </div>
-
-    <div class="arrow">→</div>
-
-    <!-- Existence -->
-    <div class="group">
-      <div class="label-top">Existence</div>
-      <div class="brace"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0,22 C8,22 10,6 18,6 L82,6 C90,6 92,22 100,22" /></svg></div>
-      <div class="stages">
-        <div class="stage"><div class="chip">Conscious Recursive Development</div></div>
-        <div class="arrow">→</div>
-        <div class="stage"><div class="chip">Fine Tuning</div></div>
-        <div class="arrow">→</div>
-        <div class="stage"><div class="chip">Complete Existence</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Fixed footer -->
-  <section class="powered-by">
+  <!-- Always-visible footer -->
+  <section class="powered-by" aria-label="Powered By">
     <h2>Powered By:</h2>
     <a href="https://simulon-obt.onrender.com" target="_blank" rel="noopener">
       <img src="static/images/powered-by.jpg" alt="Powered By Logo" />
